@@ -8,6 +8,9 @@ HXCOMM HXCOMM can be used for comments, discarded from both rST and C.
 
 DEFHEADING(Standard options:)
 
+DEF("run-steps", HAS_ARG, QEMU_OPTION_runsteps,
+    "--run-steps    set run steps for emscripten\n", QEMU_ARCH_ALL)
+
 DEF("help", 0, QEMU_OPTION_h,
     "-h or -help     display this help and exit\n", QEMU_ARCH_ALL)
 SRST

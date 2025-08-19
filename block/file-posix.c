@@ -41,7 +41,7 @@
 
 #include "scsi/pr-manager.h"
 #include "scsi/constants.h"
-
+#include <pthread.h>
 #if defined(__APPLE__) && (__MACH__)
 #include <sys/ioctl.h>
 #if defined(HAVE_HOST_BLOCK_DEVICE)
@@ -137,7 +137,9 @@
  * leaving a few more bytes for its future use. */
 #define RAW_LOCK_PERM_BASE             100
 #define RAW_LOCK_SHARED_BASE           200
-
+#include <emscripten.h>
+#include <emscripten/proxying.h>
+#include <emscripten/threading.h>
 typedef struct BDRVRawState {
     int fd;
     bool use_lock;
@@ -1719,6 +1721,8 @@ static ssize_t handle_aiocb_rw_vector(RawPosixAIOData *aiocb)
     }
     return len;
 }
+
+
 
 /*
  * Read/writes the data to/from a given linear buffer.
@@ -3885,6 +3889,7 @@ BlockDriver bdrv_file = {
     .format_name = "file",
     .protocol_name = "file",
     .instance_size = sizeof(BDRVRawState),
+
     .bdrv_needs_filename = true,
     .bdrv_probe = NULL, /* no probe for protocols */
     .bdrv_parse_filename = raw_parse_filename,

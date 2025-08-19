@@ -2818,6 +2818,11 @@ void qemu_init(int argc, char **argv)
                 exit(1);
             }
             switch(popt->index) {
+            case QEMU_OPTION_runsteps:
+                char* endptr;
+                int step = strtol(optarg, &endptr, 10);
+                qemu_set_run_state(step);
+                break;
             case QEMU_OPTION_cpu:
                 /* hw initialization will check this */
                 cpu_option = optarg;

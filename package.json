@@ -1,0 +1,28 @@
+{
+  "name": "fixed-wasm",
+  "version": "1.0.0",
+  "description": "This is a patched QEMU to make it runnable inside the browser. JIT binary translation (TCG) with multi-thread support (Multi-Threaded TCG) is also enabled.",
+  "main": "async_worker_fs.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ktock/qemu-wasm.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ktock/qemu-wasm/issues"
+  },
+  "homepage": "https://github.com/ktock/qemu-wasm#readme",
+  "dependencies": {
+    "@types/emscripten": "^1.40.1",
+    "emscripten": "^0.0.2-beta"
+  }
+}

@@ -1,6 +1,6 @@
 # syntax = docker/dockerfile:1.5
 
-ARG EMSDK_VERSION_QEMU=3.1.50 # TODO: support recent version
+ARG EMSDK_VERSION_QEMU=4.0.11 # TODO: support recent version
 ARG ZLIB_VERSION=1.3.1
 ARG GLIB_MINOR_VERSION=2.75
 ARG GLIB_VERSION=${GLIB_MINOR_VERSION}.0
@@ -12,7 +12,7 @@ FROM emscripten/emsdk:$EMSDK_VERSION_QEMU AS build-base
 ENV TARGET=/build/target
 ENV CFLAGS="-O2 -matomics -mbulk-memory -DNDEBUG -sWASM_BIGINT -DWASM_BIGINT -pthread -sMALLOC=mimalloc  -sASYNCIFY=1 "
 ENV CXXFLAGS="$CFLAGS"
-ENV LDFLAGS="-L$TARGET/lib -O2"
+ENV LDFLAGS="-L$TARGET/lib -O3"
 ENV CPATH="$TARGET/include"
 ENV PKG_CONFIG_PATH="$TARGET/lib/pkgconfig"
 ENV EM_PKG_CONFIG_PATH="$PKG_CONFIG_PATH"
@@ -46,9 +46,9 @@ RUN git clone https://github.com/libffi/libffi /libffi
 WORKDIR /libffi
 RUN git checkout $FFI_VERSION
 RUN autoreconf -fiv
-RUN LDFLAGS="$LDFLAGS -sEXPORTED_RUNTIME_METHODS='getTempRet0,setTempRet0'" ; \
+RUN LDFLAGS="$LDFLAGS " ; \
     emconfigure ./configure --host=$CHOST --prefix=$TARGET --enable-static --disable-shared --disable-dependency-tracking \
-    --disable-builddir --disable-multi-os-directory --disable-raw-api --disable-structs --disable-docs
+    --disable-builddir --disable-multi-os-directory --disable-raw-api --disable-structs --disable-docs; cat config.log;
 RUN emmake make install SUBDIRS='include'
 
 FROM build-base AS build-dev

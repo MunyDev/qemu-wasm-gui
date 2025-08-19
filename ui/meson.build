@@ -3,6 +3,7 @@ specific_ss.add(when: ['CONFIG_SYSTEM_ONLY'], if_true: pixman)   # for the inclu
 specific_ss.add(when: ['CONFIG_SYSTEM_ONLY'], if_true: opengl)   # for the include path
 
 system_ss.add(png)
+
 system_ss.add(files(
   'clipboard.c',
   'console.c',
@@ -31,6 +32,10 @@ system_ss.add(when: 'CONFIG_LINUX', if_true: files(
 ))
 system_ss.add(when: cocoa, if_true: files('cocoa.m'))
 
+cpu = host_machine.cpu_family()
+if cpu == 'wasm32'
+  system_ss.add(files('wasm.c'))
+endif
 vnc_ss = ss.source_set()
 vnc_ss.add(files(
   'vnc.c',

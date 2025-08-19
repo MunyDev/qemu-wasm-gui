@@ -1277,7 +1277,7 @@ static void vga_draw_text(VGACommonState *s, int full_update)
         s->cursor_blink_time = now + VGA_TEXT_CURSOR_PERIOD_MS / 2;
         s->cursor_visible_phase = !s->cursor_visible_phase;
     }
-
+    // printf("surface: %p\n", surface_data(surface));
     dest = surface_data(surface);
     linesize = surface_stride(surface);
     ch_attr_ptr = s->last_ch_attr;
@@ -1306,17 +1306,24 @@ static void vga_draw_text(VGACommonState *s, int full_update)
                 ch = ch_attr & 0xff;
                 cattr = ch_attr >> 8;
 #endif
+
                 font_ptr = font_base[(cattr >> 3) & 1];
                 font_ptr += 32 * 4 * ch;
                 bgcol = palette[cattr >> 4];
                 fgcol = palette[cattr & 0x0f];
                 if (cw == 16) {
+            // printf("Trying to draw1 %c\n", ch);
+                    
                     vga_draw_glyph16(d1, linesize,
                                      font_ptr, cheight, fgcol, bgcol);
                 } else if (cw != 9) {
+            // printf("Trying to draw2 %c\n", ch);
+
                     vga_draw_glyph8(d1, linesize,
                                     font_ptr, cheight, fgcol, bgcol);
                 } else {
+            // printf("Trying to draw3 %c\n", ch);
+
                     dup9 = 0;
                     if (ch >= 0xb0 && ch <= 0xdf &&
                         (s->ar[VGA_ATC_MODE] & 0x04)) {

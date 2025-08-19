@@ -1,0 +1,26 @@
+{
+  "name": "built",
+  "version": "1.0.0",
+  "main": "qemu-system-x86_64.worker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@xterm/xterm": "^5.5.0",
+    "comlink": "^4.4.2",
+    "msw": "^2.10.4",
+    "tcpip": "^0.3.3",
+    "xterm-pty": "^0.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1"
+  },
+  "msw": {
+    "workerDirectory": [
+      ""
+    ]
+  }
+}

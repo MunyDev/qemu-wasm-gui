@@ -1,0 +1,8 @@
+{
+    "compilerOptions": {
+        "allowJs": false,
+        "lib": ["WebWorker", "DOM", "ES2020"],
+        "types": ["./api.d.ts", "node", "emscripten", "xterm-pty"],
+        "strict": true
+    }
+}

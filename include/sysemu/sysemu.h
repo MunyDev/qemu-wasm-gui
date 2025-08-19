@@ -101,6 +101,7 @@ bool defaults_enabled(void);
 
 void qemu_init(int argc, char **argv);
 int qemu_main_loop(void);
+extern int qemu_set_run_state(int max_steps);
 void qemu_cleanup(int);
 
 extern QemuOptsList qemu_legacy_drive_opts;

@@ -60,7 +60,10 @@
 #include "sysemu/sysemu.h"
 #include "sysemu/tpm.h"
 #include "trace.h"
-
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#include <emscripten/html5.h>
+#endif
 static NotifierList exit_notifiers =
     NOTIFIER_LIST_INITIALIZER(exit_notifiers);
 
@@ -773,15 +776,81 @@ static bool main_loop_should_exit(int *status)
     }
     return false;
 }
+// while (!main_loop_should_exit(&status)) {
+//         main_loop_wait(false);
+//     }
+static int MAX_STEPS = 500;
+#ifdef __EMSCRIPTEN__
+int status = 0;
+EM_BOOL emscripten_main_loop(double time, void* userData) {
+   for (int i = 0; i < MAX_STEPS; i++) {
+    main_loop_wait(false);
+    
+    if (main_loop_should_exit(&status)) {
+        emscripten_exit_with_live_runtime();
+        return false;
+    }
+   }
+   return true;
+}
 
+#endif
+extern int qemu_set_run_state(int max_steps) {
+    MAX_STEPS = max_steps;
+    return max_steps;
+};
+#ifdef __EMSCRIPTEN__
+EM_ASYNC_JS(void, yield, (), {
+   await new Promise((resolve)=>{
+      requestAnimationFrame(()=>{
+        resolve();
+    },0);
+   });
+});
+#endif
+#ifdef __EMSCRIPTEN__
+EM_JS(void, step, (),{
+    if (!self._msgChan) {
+        self._msgChan = new MessageChannel();
+        self._msgChan.port1.onmessage = () => {
+            if (_main_loop_step() === 1) {
+                
+                return;
+            }; // call exported WASM function
+            step();
+
+        };
+        self._msgChan.port1.start();
+    }
+    self._msgChan.port2.postMessage({});
+})
+EMSCRIPTEN_KEEPALIVE
+int main_loop_step() {
+
+    for (int i =0; i < MAX_STEPS; i++) {
+
+        if (main_loop_should_exit(&status)) {
+            return 1;
+        }
+        main_loop_wait(false);
+        
+    }
+    return 0;
+}
+
+#endif
 int qemu_main_loop(void)
 {
     int status = EXIT_SUCCESS;
-
+    #ifndef __EMSCRIPTEN__
     while (!main_loop_should_exit(&status)) {
         main_loop_wait(false);
+        
     }
-
+    #else
+    step();
+    emscripten_exit_with_live_runtime();
+    #endif
     return status;
 }
 

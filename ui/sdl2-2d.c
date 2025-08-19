@@ -59,6 +59,7 @@ void sdl2_2d_update(DisplayChangeListener *dcl,
 void sdl2_2d_switch(DisplayChangeListener *dcl,
                     DisplaySurface *new_surface)
 {
+    
     struct sdl2_console *scon = container_of(dcl, struct sdl2_console, dcl);
     DisplaySurface *old_surface = scon->surface;
     int format = 0;

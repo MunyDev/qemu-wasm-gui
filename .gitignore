@@ -1,3 +1,9 @@
+b2/
+built/node_modules
+built/qemu-system-x86_64.js
+built/qemu-system-x86_64.wasm
+built/qemu-system-x86_64.worker.js
+built/qemu-system-x86_64
 /GNUmakefile
 /build/
 /.cache/
@@ -20,3 +26,4 @@ GTAGS
 *.swp
 *.patch
 *.gcov
+
