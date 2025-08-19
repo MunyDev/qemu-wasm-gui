@@ -18,3 +18,4 @@ docker exec -w "$PWD/build" -it build-qemu-wasm emmake make -j $(nproc) qemu-sys
 docker cp build-qemu-wasm:"$PWD"/build/qemu-system-$ARCH.js ./built/qemu-system-$ARCH.js
 docker cp build-qemu-wasm:"$PWD"/build/qemu-system-$ARCH.wasm ./built/qemu-system-$ARCH.wasm
 # docker cp build-qemu-wasm:/build/qemu-system-$ARCH.worker.js ./built/qemu-system-$ARCH.worker.js
+esbuild --platform=browser --format=esm ./built/wrapper.ts > ./built/bundled.js

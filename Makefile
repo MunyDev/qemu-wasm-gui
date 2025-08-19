@@ -1,10 +1,10 @@
 # Makefile for QEMU.
 
+
 ifneq ($(words $(subst :, ,$(CURDIR))), 1)
   $(error main directory cannot contain spaces nor colons)
 endif
-build-wasm:
-   bash script.sh
+
 
 
 # Always point to the root of the build tree (needs GNU make).

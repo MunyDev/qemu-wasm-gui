@@ -3,7 +3,7 @@ import {ws} from 'msw';
 import {setupWorker} from 'msw/browser';
 import *  as ip from 'tcpip';
 
-const xterm = require('@xterm/xterm');
+import * as xterm from '@xterm/xterm'
 // let textArea = document.createElement('textarea');
 // document.body.appendChild(textArea);
 
@@ -16,7 +16,7 @@ async function WorkerWrapper() {
 
     // t.loadAddon(master);    
     t.loadAddon(master);
-    t.open(document.querySelector('#term'));
+    t.open(document.querySelector('#term') as HTMLElement);
     // master.onWrite((arg)=>{
     //     textArea.value+=new TextDecoder().decode(arg[0]);
 
